@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
@@ -38,23 +38,17 @@
 <body>
 
 <!--
-  ════════════════════════════════════════════════════════════════════
-  TODO VOR VEROEFFENTLICHUNG (Play Store):
-  1. ERLEDIGT: Name/Adresse in §1 (DE + EN + In-App-Screen).
-     RECHTS-HINWEIS: Sitz ist Schweiz (8600 Duebendorf) — die Erklaerung referenziert
-     aber DSGVO/EU. Schweiz = revDSG/nDSG; DSGVO gilt ZUSAETZLICH bei EU-Zielmarkt
-     (ggf. EU-Vertreter nach Art. 27 noetig). Vor Release juristisch pruefen lassen.
-  2. Diese Datei unter einer oeffentlichen URL hosten (z. B.
-     https://budgeos.com/privacy) und im Play-Console-Listing als
-     Datenschutz-URL verlinken.
-  3. RevenueCat-Abschnitt (§4) nur behalten, wenn Kaeufe live geschaltet sind.
-  Kontakt: support@budgeos.com (Weiterleitung via INWX Mail aktiv).
-  ════════════════════════════════════════════════════════════════════
+  Quelle der Wahrheit fuer die Website-Fassung. docs/privacy.html und public/privacy.html
+  sind IDENTISCH (Waechter: src/features/settings/privacyPolicy.guard.test.ts) und inhaltlich
+  deckungsgleich mit der In-App-Fassung (PrivacyPolicyScreen.tsx) sowie dem Play-Formular
+  "Datensicherheit" (docs/DATA-SAFETY.md). Live: https://egnhlz.github.io/budgeos-site/privacy.html
+  RECHTS-HINWEIS: Sitz Schweiz (revDSG) + EU-Zielmarkt (DSGVO, ggf. EU-Vertreter nach Art. 27)
+  — vor Produktions-Release juristisch pruefen lassen.
 -->
 
 <!-- ═══════════════════════════ DEUTSCH ═══════════════════════════ -->
 <h1>Datenschutzerklärung <span class="badge">DE</span></h1>
-<p class="updated">Stand: Juni 2026</p>
+<p class="updated">Stand: Oktober 2026</p>
 
 <h2>1. Verantwortlicher</h2>
 <p>
@@ -64,115 +58,138 @@
   E-Mail: <a href="mailto:support@budgeos.com">support@budgeos.com</a>
 </p>
 
-<h2>2. Grundsatz: Lokale Datenspeicherung</h2>
+<h2>2. Grundsatz</h2>
 <p>
-  BudgeOS ist primär eine <strong>offline-fähige App</strong>. Alle von dir erfassten Finanzdaten
-  (Buchungen, Budgets, Kategorien, Einstellungen) werden ausschließlich <strong>lokal auf deinem Gerät</strong>
-  in einer verschlüsselten Datenbank (AES-GCM-256, Schlüssel im Android Keystore) gespeichert.
-  Es findet ohne dein aktives Zutun keine Übermittlung an externe Server statt.
+  Deine Finanzdaten (Buchungen, Budgets, Konten, Sparziele, Schulden, Fixkosten, Aufgaben/Termine,
+  Notizen, Dokumente und Belege) liegen <strong>auf deinem Gerät</strong> in einer verschlüsselten
+  Datenbank (AES-256-GCM; der Datenbankschlüssel ist mit einem nicht exportierbaren Schlüssel aus dem
+  Android Keystore umhüllt).
+</p>
+<p>
+  Daten verlassen dein Gerät nur in den unten beschriebenen Fällen. Kein Marketing, keine Werbung,
+  keine Werbe-IDs, kein Nutzungs-Tracking, keine Standortdaten, kein Verkauf von Daten.
 </p>
 
-<h2>3. Optionale Cloud-Synchronisation (Supabase)</h2>
-<p>
-  Wenn du dich mit E-Mail und Passwort registrierst oder einloggst, werden folgende Daten an
-  unseren Cloud-Dienst übertragen:
-</p>
+<h2>3. Konto &amp; Cloud-Backup (Supabase)</h2>
 <table>
-  <tr><th>Datenkategorie</th><th>Zweck</th><th>Rechtsgrundlage</th></tr>
-  <tr><td>E-Mail-Adresse</td><td>Konto-Identifikation, Passwort-Reset</td><td>Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung)</td></tr>
-  <tr><td>Passwort (gehasht)</td><td>Authentifizierung</td><td>Art. 6 Abs. 1 lit. b DSGVO</td></tr>
+  <tr><th>Daten</th><th>Zweck</th><th>Rechtsgrundlage</th></tr>
+  <tr><td>E-Mail-Adresse, Passwort (nur gehasht) bzw. Kennung deines Google-Kontos bei Anmeldung mit Google</td><td>Konto, Anmeldung, Passwort-Reset</td><td>Art. 6 Abs. 1 lit. b DSGVO</td></tr>
+  <tr><td>App-Daten als persönliches Backup (nur bei aktiver Synchronisation)</td><td>Wiederherstellung auf neuem Gerät / nach Neuinstallation</td><td>Art. 6 Abs. 1 lit. b DSGVO</td></tr>
 </table>
 <p>
-  Anbieter: <strong>Supabase Inc.</strong>, San Francisco, USA — Daten werden in der
-  EU-Region (Frankfurt, Deutschland) verarbeitet. Supabase ist EU-US-Data-Privacy-Framework-zertifiziert.
+  Das Backup wird per HTTPS übertragen und in der Cloud zusätzlich verschlüsselt (AES-256-GCM, eigener
+  Schlüssel pro Nutzer). Es ist <strong>keine Ende-zu-Ende-Verschlüsselung</strong>: Wir verwalten den
+  Schlüssel, damit die Wiederherstellung ohne dein Passwort funktioniert – technisch ist uns ein Zugriff
+  daher möglich.
+</p>
+<p>
+  Anbieter: <strong>Supabase Inc.</strong> (USA), Verarbeitung in der EU-Region Frankfurt (Deutschland).
+  Ohne Konto kannst du die App vollständig lokal nutzen.
   Datenschutzinformationen: <a href="https://supabase.com/privacy" target="_blank" rel="noreferrer">supabase.com/privacy</a>
 </p>
-<p>
-  Wenn du die Cloud-Synchronisation aktiv nutzt, werden <strong>zusätzlich deine in der App
-  gespeicherten Daten</strong> (u.&nbsp;a. Buchungen, Budgets, Konten, Belege/Dokumente, Notizen,
-  Aufgaben/Termine sowie — bei verbundener Bank — importierte Umsätze und Salden) als persönliches
-  Backup in deinem Konto gespeichert, damit du sie auf einem neuen Gerät oder nach einer
-  Neuinstallation wiederherstellen kannst. Die Übertragung erfolgt per HTTPS; das Backup wird in der
-  Cloud zusätzlich anwendungsseitig <strong>at-rest verschlüsselt</strong> (AES-GCM-256, pro Nutzer
-  ein eigener Schlüssel). Es handelt sich <strong>nicht um eine Ende-zu-Ende-Verschlüsselung</strong> —
-  den Schlüssel verwalten wir, damit die Wiederherstellung auch ohne dein Passwort funktioniert;
-  technisch ist uns der Zugriff daher möglich.
-</p>
-<p>Die Nutzung der Cloud ist freiwillig. Als Gast kannst du die App ohne Registrierung verwenden.</p>
 
-<h2>4. Käufe / Pro-Funktionen (RevenueCat)</h2>
+<h2>4. Bank-Verbindung (Enable Banking)</h2>
 <p>
-  Wenn du Pro-Funktionen kaufst, verarbeitet <strong>RevenueCat Inc.</strong> Transaktionsdaten
-  (Kauf-Status, Store-Quittung, anonyme Nutzer-ID) zum Zweck der Lizenzverwaltung.
-  RevenueCat speichert keine Zahlungskarteninformationen — diese verbleiben bei Google Play.
-  Datenschutzinformationen: <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noreferrer">revenuecat.com/privacy</a>
+  Optional kannst du ein Bankkonto verbinden. Anmeldung und Freigabe erfolgen direkt bei deiner Bank über
+  <strong>Enable Banking Oy</strong> (Finnland), einen nach PSD2 zugelassenen Kontoinformationsdienst.
+  BudgeOS erhält nur <strong>Lesezugriff</strong> auf Kontodaten, Salden und Umsätze – keine Zahlungen,
+  keine Bank-Zugangsdaten. Unsere Server-Funktion reicht die Umsätze an dein Gerät durch und speichert sie
+  nicht; in der Cloud liegen sie nur als Teil deines Backups (Punkt 3). Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.
+  Datenschutzinformationen: <a href="https://enablebanking.com/privacy" target="_blank" rel="noreferrer">enablebanking.com/privacy</a>
 </p>
 
 <h2>5. KI-Funktionen (Anthropic Claude)</h2>
 <p>
-  BudgeOS bietet optionale KI-Funktionen: die automatische <strong>Beleg-/Dokument-Erkennung</strong>
-  beim Scannen (einschließlich erkannter Beträge, Fristen und Kontaktdaten des Ausstellers wie
-  Adresse, Telefonnummer und Öffnungszeiten), <strong>„Fragen zum Dokument"</strong> sowie den
-  <strong>KI-Sprachassistenten</strong>. Nur wenn du eine dieser Funktionen aktiv auslöst, werden
-  die dafür nötigen Inhalte über eine gesicherte Server-Funktion (Supabase Edge, EU) an die
-  <strong>Anthropic API (Claude)</strong> übertragen und dort ausschließlich zur Beantwortung
-  deiner Anfrage verarbeitet:
+  Nur wenn du eine dieser Funktionen auslöst, werden die dafür nötigen Inhalte über unsere Server-Funktion
+  (Supabase, EU) an die <strong>Anthropic API (Claude)</strong> übertragen und ausschließlich zur
+  Beantwortung der Anfrage verarbeitet:
 </p>
 <ul>
-  <li>Beim <strong>Scan</strong>: das Foto bzw. der erkannte Text des jeweiligen Belegs/Dokuments.</li>
-  <li>Bei <strong>„Fragen zum Dokument"</strong>: der Dokumenttext und deine Frage.</li>
-  <li>Beim <strong>Sprachassistenten</strong>: deine Eingabe als Text, der bisherige Verlauf der
-    Sitzung sowie ein kompakter Finanz-Kontext (z.&nbsp;B. Monatssummen, Kontostände,
-    Kategorienamen, anstehende To-Dos/Termine — einschließlich dort hinterlegter Orte/Adressen,
-    damit etwa „Navigiere mich zu meinem Termin" funktioniert). Die Sprach-zu-Text-Erkennung
-    erfolgt durch dein Android-System (je nach Gerät ggf. unter Einbindung von Google-Diensten);
-    an unsere Server wird ausschließlich der erkannte Text übertragen, niemals die Tonaufnahme.</li>
+  <li><strong>Beleg-/Dokument-Erkennung:</strong> das Foto bzw. die Seitenbilder oder der Text des
+    Belegs/Dokuments (Beträge, Händler, Fristen, Kontaktdaten des Ausstellers). Gescannte PDFs ohne
+    Textebene werden dafür als Seitenbilder gesendet.</li>
+  <li><strong>Kontoauszug-Import:</strong> Inhalt des Kontoauszugs (PDF-Text bzw. Seitenbilder) und deine Kategorienamen.</li>
+  <li><strong>Finanzierungs- und Vertragsunterlagen:</strong> Text bzw. Seitenbilder des Dokuments, um Raten, Zinsen und Fristen zu erkennen.</li>
+  <li><strong>„Fragen zum Dokument":</strong> Dokumenttext (ggf. Seitenbilder) und deine Frage.</li>
+  <li><strong>Assistent:</strong> deine Eingabe als Text, der Verlauf der Sitzung und ein kompakter
+    Finanz-Kontext (z.&nbsp;B. Monatssummen, Kontostände, Kategorienamen, anstehende Aufgaben/Termine
+    inkl. hinterlegter Orte).</li>
 </ul>
 <p>
-  Es werden keine Konto- oder Zugangsdaten übertragen; die Texterkennung (OCR) beim Scannen läuft
-  vollständig auf deinem Gerät. Anthropic verwendet API-Daten nicht zum Training seiner Modelle.
-  Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Funktionserbringung auf deine Anfrage).
+  Es werden keine Bank-Zugangsdaten oder Passwörter übertragen. Anthropic verwendet API-Daten nicht zum
+  Training seiner Modelle. Anthropic PBC sitzt in den USA; die Übermittlung erfolgt auf Grundlage der
+  EU-Standardvertragsklauseln. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Funktion auf deine Anfrage).
   Datenschutzinformationen: <a href="https://www.anthropic.com/privacy" target="_blank" rel="noreferrer">anthropic.com/privacy</a>
 </p>
 
-<h2>6. Berechtigungen</h2>
+<h2>6. Spracheingabe (Mikrofon)</h2>
+<p>
+  Die Mikrofon-Berechtigung wird nur für die Spracheingabe genutzt und nur, solange du sie aktiv verwendest.
+  Die Umwandlung von Sprache in Text übernimmt dein Android-System (je nach Gerät mit Google-Diensten).
+  BudgeOS lädt <strong>keine Tonaufnahmen</strong> hoch – weiterverarbeitet wird nur der erkannte Text.
+</p>
+
+<h2>7. Fehlerberichte</h2>
+<p>
+  Tritt in der Android-App ein Fehler auf, sendet sie automatisch einen technischen Bericht an unsere
+  Datenbank (Supabase, EU): Fehlermeldung, technischer Ablauf (Stacktrace), betroffener App-Bereich,
+  Plattform, App-Version und – falls angemeldet – deine Nutzer-ID. Finanzdaten sind nicht Teil des Berichts.
+  Zweck: Abstürze und Fehler finden und beheben. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes
+  Interesse an einer stabilen App). Die Berichte werden nach 90 Tagen automatisch gelöscht, bei Kontolöschung sofort.
+</p>
+
+<h2>8. Feedback</h2>
+<p>
+  Wenn du in der App Feedback sendest, speichern wir Art und Text deiner Nachricht sowie – falls angemeldet –
+  deine Nutzer-ID und leiten sie per E-Mail an unser Support-Postfach weiter (Versand über
+  <strong>Resend Inc.</strong>, USA). Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.
+</p>
+
+<h2>9. Käufe (Google Play, RevenueCat)</h2>
+<p>
+  Käufe von Premium-Funktionen wickelt Google Play ab; Zahlungsdaten erhalten wir nicht. Zur Verwaltung
+  deiner Berechtigung verarbeitet <strong>RevenueCat Inc.</strong> (USA) Kaufstatus, Store-Beleg und eine
+  Nutzer-ID (bei Anmeldung die deines BudgeOS-Kontos). Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.
+  Datenschutzinformationen: <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noreferrer">revenuecat.com/privacy</a>
+</p>
+
+<h2>10. Berechtigungen</h2>
 <table>
   <tr><th>Berechtigung</th><th>Zweck</th></tr>
-  <tr><td>INTERNET</td><td>Cloud-Sync (optional) und KI-Funktionen (optional)</td></tr>
-  <tr><td>RECORD_AUDIO</td><td>Spracheingabe für den KI-Assistenten — nur während aktiver Nutzung; die Erkennung übernimmt dein Android-System, übertragen wird nur der erkannte Text</td></tr>
-  <tr><td>USE_BIOMETRIC / USE_FINGERPRINT</td><td>Optionaler App-Lock per Fingerabdruck/Gesichtserkennung</td></tr>
-  <tr><td>POST_NOTIFICATIONS</td><td>Lokale Erinnerungen (Fixkosten, Budgetwarnungen) — kein Push-Server</td></tr>
-  <tr><td>RECEIVE_BOOT_COMPLETED</td><td>Wiederherstellen lokaler Erinnerungen nach Gerätestart</td></tr>
-  <tr><td>com.android.vending.BILLING</td><td>In-App-Käufe über Google Play (Pro-Funktionen)</td></tr>
+  <tr><td>INTERNET</td><td>Konto/Backup, Bank-Verbindung, KI-Funktionen, Fehlerberichte, Feedback</td></tr>
+  <tr><td>RECORD_AUDIO</td><td>Spracheingabe – nur während aktiver Nutzung, keine Tonaufnahmen hochgeladen</td></tr>
+  <tr><td>USE_BIOMETRIC / USE_FINGERPRINT</td><td>Optionale App-Sperre per Fingerabdruck/Gesicht</td></tr>
+  <tr><td>POST_NOTIFICATIONS</td><td>Lokale Erinnerungen (Fixkosten, Budgets, Termine) – kein Push-Server</td></tr>
+  <tr><td>RECEIVE_BOOT_COMPLETED</td><td>Lokale Erinnerungen nach Neustart wiederherstellen</td></tr>
+  <tr><td>com.android.vending.BILLING</td><td>Käufe über Google Play</td></tr>
 </table>
 
-<h2>7. Deine Rechte (DSGVO)</h2>
+<h2>11. Deine Rechte</h2>
 <p>
-  Du hast das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17),
-  Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) sowie
-  Widerspruch (Art. 21). Zur Ausübung deiner Rechte wende dich an:
-  <a href="mailto:support@budgeos.com">support@budgeos.com</a>.
-  Du hast außerdem das Recht, bei einer Aufsichtsbehörde Beschwerde einzulegen.
+  Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17),
+  Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21),
+  z.&nbsp;B. gegen die Fehlerberichte. Du kannst dich außerdem bei einer Aufsichtsbehörde beschweren.
+  Kontakt: <a href="mailto:support@budgeos.com">support@budgeos.com</a>.
 </p>
 
-<h2>8. Datenlöschung</h2>
+<h2>12. Datenlöschung</h2>
 <p>
-  Alle lokalen Daten kannst du jederzeit über <em>Einstellungen → Alle Daten löschen</em> entfernen.
-  Cloud-Konten werden auf Anfrage an <a href="mailto:support@budgeos.com">support@budgeos.com</a>
-  vollständig gelöscht.
+  Dein Konto samt Cloud-Backup, Dokument-Dateien und Fehlerberichten löschst du direkt in der App unter
+  <em>Konto löschen</em>. Lokale Daten entfernst du jederzeit über <em>Einstellungen → Alle Daten löschen</em>.
+  Auf Wunsch löschen wir auch per E-Mail an <a href="mailto:support@budgeos.com">support@budgeos.com</a>.
 </p>
 
-<h2>9. Änderungen dieser Erklärung</h2>
+<h2>13. Änderungen dieser Erklärung</h2>
 <p>
-  Bei wesentlichen Änderungen informieren wir dich in der App. Die jeweils aktuelle Version
-  ist stets unter dieser URL verfügbar.
+  Bei wesentlichen Änderungen passen wir diese Erklärung an. Die aktuelle Version ist stets unter dieser
+  URL und in der App unter Einstellungen → Datenschutz verfügbar.
 </p>
 
 <hr class="lang-divider" />
 
 <!-- ═══════════════════════════ ENGLISH ═══════════════════════════ -->
 <h1>Privacy Policy <span class="badge">EN</span></h1>
-<p class="updated">Last updated: June 2026</p>
+<p class="updated">Last updated: October 2026</p>
 
 <h2>1. Controller</h2>
 <p>
@@ -182,102 +199,125 @@
   Email: <a href="mailto:support@budgeos.com">support@budgeos.com</a>
 </p>
 
-<h2>2. Core principle: local data storage</h2>
+<h2>2. Core principle</h2>
 <p>
-  BudgeOS is primarily an <strong>offline-capable app</strong>. All financial data you enter
-  (transactions, budgets, categories, settings) is stored exclusively <strong>on your device</strong>
-  in an encrypted database (AES-GCM-256, key in the Android Keystore).
-  No data is transmitted to external servers without your explicit action.
+  Your financial data (transactions, budgets, accounts, savings goals, debts, recurring costs,
+  to-dos/events, notes, documents and receipts) is stored <strong>on your device</strong> in an encrypted
+  database (AES-256-GCM; the database key is wrapped with a non-exportable key from the Android Keystore).
+</p>
+<p>
+  Data only leaves your device in the cases described below. No marketing, no ads, no advertising IDs,
+  no usage tracking, no location data, no sale of data.
 </p>
 
-<h2>3. Optional cloud sync (Supabase)</h2>
-<p>
-  If you register or log in with email and password, the following data is transmitted to our
-  cloud service:
-</p>
+<h2>3. Account &amp; cloud backup (Supabase)</h2>
 <table>
-  <tr><th>Data category</th><th>Purpose</th><th>Legal basis</th></tr>
-  <tr><td>Email address</td><td>Account identification, password reset</td><td>Art. 6(1)(b) GDPR (contract performance)</td></tr>
-  <tr><td>Password (hashed)</td><td>Authentication</td><td>Art. 6(1)(b) GDPR</td></tr>
+  <tr><th>Data</th><th>Purpose</th><th>Legal basis</th></tr>
+  <tr><td>Email address, password (hashed only) or your Google account identifier when signing in with Google</td><td>Account, sign-in, password reset</td><td>Art. 6(1)(b) GDPR</td></tr>
+  <tr><td>App data as a personal backup (only with active sync)</td><td>Restore on a new device / after reinstalling</td><td>Art. 6(1)(b) GDPR</td></tr>
 </table>
 <p>
-  Provider: <strong>Supabase Inc.</strong>, San Francisco, USA — data is processed in the
-  EU region (Frankfurt, Germany). Supabase is certified under the EU-US Data Privacy Framework.
-  Privacy details: <a href="https://supabase.com/privacy" target="_blank" rel="noreferrer">supabase.com/privacy</a>
-</p>
-<p>
-  If you actively use cloud sync, <strong>your in-app data</strong> (including transactions, budgets,
-  accounts, receipts/documents, notes, to-dos/events and — if a bank is connected — imported
-  transactions and balances) is additionally stored as a personal backup in your account, so you can
-  restore it on a new device or after reinstalling. Transfer is over HTTPS; the backup is additionally
-  encrypted at rest in the cloud at the application level (AES-GCM-256, a separate key per user).
-  This is <strong>not end-to-end encryption</strong> — we manage the key so that recovery works
+  The backup is transferred over HTTPS and additionally encrypted in the cloud (AES-256-GCM, a separate key
+  per user). It is <strong>not end-to-end encryption</strong>: we manage the key so that recovery works
   without your password, which means access is technically possible for us.
 </p>
-<p>Cloud use is optional. You can use the app as a guest without registering.</p>
-
-<h2>4. Purchases / Pro features (RevenueCat)</h2>
 <p>
-  When you purchase Pro features, <strong>RevenueCat Inc.</strong> processes transaction data
-  (purchase status, store receipt, anonymous user ID) for license management.
-  RevenueCat does not store payment card information — this remains with Google Play.
-  Privacy details: <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noreferrer">revenuecat.com/privacy</a>
+  Provider: <strong>Supabase Inc.</strong> (USA), processing in the EU region Frankfurt (Germany).
+  Without an account, you can use the app fully locally.
+  Privacy details: <a href="https://supabase.com/privacy" target="_blank" rel="noreferrer">supabase.com/privacy</a>
+</p>
+
+<h2>4. Bank connection (Enable Banking)</h2>
+<p>
+  You can optionally connect a bank account. Sign-in and consent happen directly with your bank via
+  <strong>Enable Banking Oy</strong> (Finland), a licensed PSD2 account information service. BudgeOS only
+  gets <strong>read access</strong> to account details, balances and transactions – no payments, no bank
+  credentials. Our server function passes the transactions through to your device and does not store them;
+  in the cloud they only exist as part of your backup (section 3). Legal basis: Art. 6(1)(b) GDPR.
+  Privacy details: <a href="https://enablebanking.com/privacy" target="_blank" rel="noreferrer">enablebanking.com/privacy</a>
 </p>
 
 <h2>5. AI features (Anthropic Claude)</h2>
 <p>
-  BudgeOS offers optional AI features: automatic <strong>receipt/document extraction</strong> when
-  scanning (including detected amounts, deadlines and issuer contact details such as address, phone
-  number and opening hours), <strong>"Ask the document"</strong>, and the <strong>AI voice
-  assistant</strong>. Only when you actively trigger one of these features, the content required
-  for it is transmitted via a secured server function (Supabase Edge, EU) to the
-  <strong>Anthropic API (Claude)</strong> and processed there solely to answer your request:
+  Only when you trigger one of these features is the required content sent via our server function
+  (Supabase, EU) to the <strong>Anthropic API (Claude)</strong> and processed solely to answer the request:
 </p>
 <ul>
-  <li>For <strong>scans</strong>: the photo or recognized text of the respective receipt/document.</li>
-  <li>For <strong>"Ask the document"</strong>: the document text and your question.</li>
-  <li>For the <strong>voice assistant</strong>: your input as text, the current session history,
-    and a compact financial context (e.g. monthly totals, account balances, category names,
-    upcoming to-dos/events — including locations/addresses stored there, so that e.g. "navigate
-    me to my appointment" works). Speech-to-text recognition is performed by your Android system
-    (depending on the device, Google services may be involved); only the recognized text is ever
-    transmitted to our servers, never the audio recording.</li>
+  <li><strong>Receipt/document extraction:</strong> the photo, page images or text of the receipt/document
+    (amounts, merchant, deadlines, issuer contact details). Scanned PDFs without a text layer are sent as page images.</li>
+  <li><strong>Bank statement import:</strong> the statement content (PDF text or page images) and your category names.</li>
+  <li><strong>Financing and contract documents:</strong> text or page images of the document, to detect instalments, interest and deadlines.</li>
+  <li><strong>"Ask the document":</strong> the document text (possibly page images) and your question.</li>
+  <li><strong>Assistant:</strong> your input as text, the session history and a compact financial context
+    (e.g. monthly totals, account balances, category names, upcoming to-dos/events incl. stored locations).</li>
 </ul>
 <p>
-  No account or login data is transmitted; text recognition (OCR) when scanning runs entirely on
-  your device. Anthropic does not use API data to train its models. Legal basis: Art. 6(1)(b)
-  GDPR (providing the feature at your request).
+  No bank credentials or passwords are transmitted. Anthropic does not use API data to train its models.
+  Anthropic PBC is based in the USA; transfers are made on the basis of the EU Standard Contractual Clauses.
+  Legal basis: Art. 6(1)(b) GDPR (feature at your request).
   Privacy details: <a href="https://www.anthropic.com/privacy" target="_blank" rel="noreferrer">anthropic.com/privacy</a>
 </p>
 
-<h2>6. Permissions</h2>
+<h2>6. Voice input (microphone)</h2>
+<p>
+  The microphone permission is only used for voice input and only while you actively use it. Speech-to-text
+  is performed by your Android system (depending on the device, with Google services). BudgeOS never uploads
+  <strong>audio recordings</strong> – only the recognized text is processed further.
+</p>
+
+<h2>7. Error reports</h2>
+<p>
+  If an error occurs in the Android app, it automatically sends a technical report to our database
+  (Supabase, EU): error message, technical trace (stack trace), affected app area, platform, app version and –
+  if signed in – your user ID. Financial data is not part of the report. Purpose: finding and fixing crashes
+  and bugs. Legal basis: Art. 6(1)(f) GDPR (legitimate interest in a stable app). Reports are deleted automatically after 90 days, and immediately when you delete your account.
+</p>
+
+<h2>8. Feedback</h2>
+<p>
+  If you send feedback in the app, we store the type and text of your message and – if signed in – your user
+  ID, and forward it by email to our support inbox (sent via <strong>Resend Inc.</strong>, USA).
+  Legal basis: Art. 6(1)(b) GDPR.
+</p>
+
+<h2>9. Purchases (Google Play, RevenueCat)</h2>
+<p>
+  Purchases of premium features are handled by Google Play; we do not receive payment data. To manage your
+  entitlement, <strong>RevenueCat Inc.</strong> (USA) processes purchase status, the store receipt and a user
+  ID (when signed in, that of your BudgeOS account). Legal basis: Art. 6(1)(b) GDPR.
+  Privacy details: <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noreferrer">revenuecat.com/privacy</a>
+</p>
+
+<h2>10. Permissions</h2>
 <table>
   <tr><th>Permission</th><th>Purpose</th></tr>
-  <tr><td>INTERNET</td><td>Cloud sync (optional) and AI features (optional)</td></tr>
-  <tr><td>RECORD_AUDIO</td><td>Voice input for the AI assistant — only while actively used; recognition is performed by your Android system, only the recognized text is transmitted</td></tr>
-  <tr><td>USE_BIOMETRIC / USE_FINGERPRINT</td><td>Optional app lock via fingerprint/face recognition</td></tr>
-  <tr><td>POST_NOTIFICATIONS</td><td>Local reminders (recurring costs, budget alerts) — no push server</td></tr>
-  <tr><td>RECEIVE_BOOT_COMPLETED</td><td>Restore local reminders after device reboot</td></tr>
-  <tr><td>com.android.vending.BILLING</td><td>In-app purchases via Google Play (Pro features)</td></tr>
+  <tr><td>INTERNET</td><td>Account/backup, bank connection, AI features, error reports, feedback</td></tr>
+  <tr><td>RECORD_AUDIO</td><td>Voice input – only while actively used, no audio recordings uploaded</td></tr>
+  <tr><td>USE_BIOMETRIC / USE_FINGERPRINT</td><td>Optional app lock via fingerprint/face</td></tr>
+  <tr><td>POST_NOTIFICATIONS</td><td>Local reminders (recurring costs, budgets, events) – no push server</td></tr>
+  <tr><td>RECEIVE_BOOT_COMPLETED</td><td>Restore local reminders after reboot</td></tr>
+  <tr><td>com.android.vending.BILLING</td><td>Purchases via Google Play</td></tr>
 </table>
 
-<h2>7. Your rights (GDPR)</h2>
+<h2>11. Your rights</h2>
 <p>
-  You have the right to access (Art. 15), rectification (Art. 16), erasure (Art. 17),
-  restriction of processing (Art. 18), data portability (Art. 20), and objection (Art. 21).
-  To exercise your rights, contact <a href="mailto:support@budgeos.com">support@budgeos.com</a>.
-  You also have the right to lodge a complaint with a supervisory authority.
+  You have the right to access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of
+  processing (Art. 18), data portability (Art. 20) and objection (Art. 21), e.g. to error reports. You may
+  also lodge a complaint with a supervisory authority.
+  Contact: <a href="mailto:support@budgeos.com">support@budgeos.com</a>.
 </p>
 
-<h2>8. Data deletion</h2>
+<h2>12. Data deletion</h2>
 <p>
-  You can delete all local data at any time via <em>Settings → Reset all data</em>.
-  Cloud accounts are fully deleted upon request to <a href="mailto:support@budgeos.com">support@budgeos.com</a>.
+  You can delete your account including the cloud backup, document files and error reports directly in the
+  app via <em>Delete account</em>. You can remove local data at any time via <em>Settings → Delete all data</em>.
+  On request, we also delete by email to <a href="mailto:support@budgeos.com">support@budgeos.com</a>.
 </p>
 
-<h2>9. Changes to this policy</h2>
+<h2>13. Changes to this policy</h2>
 <p>
-  We will notify you in-app of material changes. The current version is always available at this URL.
+  We update this policy in case of material changes. The current version is always available at this URL
+  and in the app under Settings → Privacy.
 </p>
 
 </body>
