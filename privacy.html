@@ -48,7 +48,7 @@
 
 <!-- ═══════════════════════════ DEUTSCH ═══════════════════════════ -->
 <h1>Datenschutzerklärung <span class="badge">DE</span></h1>
-<p class="updated">Stand: Oktober 2026</p>
+<p class="updated">Stand: 1. November 2026</p>
 
 <h2>1. Verantwortlicher</h2>
 <p>
@@ -100,9 +100,10 @@
 
 <h2>5. KI-Funktionen (Anthropic Claude)</h2>
 <p>
-  Nur wenn du eine dieser Funktionen auslöst, werden die dafür nötigen Inhalte über unsere Server-Funktion
-  (Supabase, EU) an die <strong>Anthropic API (Claude)</strong> übertragen und ausschließlich zur
-  Beantwortung der Anfrage verarbeitet:
+  Diese Funktionen senden die dafür nötigen Inhalte über unsere Server-Funktion (Supabase, EU) an die
+  <strong>Anthropic API (Claude)</strong>. Dort werden sie nur verarbeitet, um die jeweilige Anfrage zu
+  beantworten. Alle Funktionen laufen nur, wenn du sie selbst startest – außer der automatischen
+  Kategorie beim Bank-Abruf und Import (letzter Punkt), die du abschalten kannst:
 </p>
 <ul>
   <li><strong>Beleg-/Dokument-Erkennung:</strong> das Foto bzw. die Seitenbilder oder der Text des
@@ -114,11 +115,20 @@
   <li><strong>Assistent:</strong> deine Eingabe als Text, der Verlauf der Sitzung und ein kompakter
     Finanz-Kontext (z.&nbsp;B. Monatssummen, Kontostände, Kategorienamen, anstehende Aufgaben/Termine
     inkl. hinterlegter Orte).</li>
+  <li><strong>Automatische Kategorie beim Bank-Abruf und Import:</strong> läuft von selbst mit, wenn neue Umsätze von deiner Bank ankommen (beim Abruf durch dich oder automatisch beim Öffnen der App, Punkt 4) oder du einen Kontoauszug importierst – aber nur für
+    Buchungen der letzten 3 Monate, die die App nicht selbst einordnen kann und die noch „zu prüfen" sind
+    (also auch ältere, nicht nur die gerade abgerufenen). Gesendet werden je Buchung nur der Name des
+    Empfängers bzw. Absenders und der Verwendungszweck (vorher entfernt: IBAN, Beträge, Datumsangaben,
+    Karten-, Kunden- und andere Nummern, E-Mail-Adressen, Links und Referenz-Codes), ob es eine Einnahme
+    oder Ausgabe ist, sowie die Namen deiner Kategorien. <strong>Nicht gesendet</strong> werden Beträge,
+    Datum, IBAN, Kontonamen, Kontostände und Bank-Zugangsdaten. Du kannst das jederzeit in den
+    Einstellungen mit dem Schalter „Kategorie per KI setzen" abschalten (Standard: an).</li>
 </ul>
 <p>
   Es werden keine Bank-Zugangsdaten oder Passwörter übertragen. Anthropic verwendet API-Daten nicht zum
   Training seiner Modelle. Anthropic PBC sitzt in den USA; die Übermittlung erfolgt auf Grundlage der
-  EU-Standardvertragsklauseln. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Funktion auf deine Anfrage).
+  EU-Standardvertragsklauseln. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Funktion auf deine Anfrage;
+  die automatische Kategorie gehört zur Bank- und Import-Funktion der App und lässt sich jederzeit abschalten).
   Datenschutzinformationen: <a href="https://www.anthropic.com/privacy" target="_blank" rel="noreferrer">anthropic.com/privacy</a>
 </p>
 
@@ -136,6 +146,15 @@
   Plattform, App-Version und – falls angemeldet – deine Nutzer-ID. Finanzdaten sind nicht Teil des Berichts.
   Zweck: Abstürze und Fehler finden und beheben. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes
   Interesse an einer stabilen App). Die Berichte werden nach 90 Tagen automatisch gelöscht, bei Kontolöschung sofort.
+</p>
+<p>
+  <strong>Absturzberichte über Sentry (nur mit deiner Einwilligung):</strong> Schaltest du in den Einstellungen
+  unter „Sicherheit“ die Option „Absturzberichte senden“ ein, gehen Fehler- und Absturzberichte statt an unsere
+  Datenbank an Sentry (Functional Software, Inc., USA; Speicherung in der EU-Region Frankfurt). Übermittelt werden
+  Fehlermeldung, Stacktrace, Gerätemodell, Android- und App-Version sowie eine zufällige Installations-ID – keine
+  Nutzer-ID, keine IP-Adresse, keine Finanzdaten, keine Bildschirminhalte. Rechtsgrundlage: deine Einwilligung
+  (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die du mit demselben Schalter jederzeit widerrufen kannst.
+  Für Zugriffe aus den USA gelten Standardvertragsklauseln. Sentry löscht die Berichte nach 30 Tagen.
 </p>
 
 <h2>8. Feedback</h2>
@@ -190,7 +209,7 @@
 
 <!-- ═══════════════════════════ ENGLISH ═══════════════════════════ -->
 <h1>Privacy Policy <span class="badge">EN</span></h1>
-<p class="updated">Last updated: October 2026</p>
+<p class="updated">Last updated: 1 November 2026</p>
 
 <h2>1. Controller</h2>
 <p>
@@ -240,8 +259,10 @@
 
 <h2>5. AI features (Anthropic Claude)</h2>
 <p>
-  Only when you trigger one of these features is the required content sent via our server function
-  (Supabase, EU) to the <strong>Anthropic API (Claude)</strong> and processed solely to answer the request:
+  These features send the content they need via our server function (Supabase, EU) to the
+  <strong>Anthropic API (Claude)</strong>, where it is processed solely to answer the request. All of them
+  only run when you start them yourself – except the automatic category on bank fetch and import (last item),
+  which you can turn off:
 </p>
 <ul>
   <li><strong>Receipt/document extraction:</strong> the photo, page images or text of the receipt/document
@@ -251,11 +272,20 @@
   <li><strong>"Ask the document":</strong> the document text (possibly page images) and your question.</li>
   <li><strong>Assistant:</strong> your input as text, the session history and a compact financial context
     (e.g. monthly totals, account balances, category names, upcoming to-dos/events incl. stored locations).</li>
+  <li><strong>Automatic category on bank fetch and import:</strong> runs along on its own when new transactions arrive from your bank (when you fetch them or automatically when you open the app, section 4) or you import a bank statement – but only for transactions from
+    the last 3 months that the app cannot categorize by itself and that are still waiting to be checked (so
+    older ones too, not just the ones just fetched). For each transaction, only the name of the payee or
+    payer and the payment reference are sent (removed beforehand: IBANs, amounts, dates, card, customer and
+    other numbers, email addresses, links and reference codes), plus whether it is income or an expense, and
+    the names of your categories. Amounts, dates, IBANs, account names, balances and bank credentials are
+    <strong>not sent</strong>. You can turn this off at any time in Settings with the switch
+    "Set category with AI" (on by default).</li>
 </ul>
 <p>
   No bank credentials or passwords are transmitted. Anthropic does not use API data to train its models.
   Anthropic PBC is based in the USA; transfers are made on the basis of the EU Standard Contractual Clauses.
-  Legal basis: Art. 6(1)(b) GDPR (feature at your request).
+  Legal basis: Art. 6(1)(b) GDPR (feature at your request; the automatic category is part of the app's bank
+  and import feature and can be turned off at any time).
   Privacy details: <a href="https://www.anthropic.com/privacy" target="_blank" rel="noreferrer">anthropic.com/privacy</a>
 </p>
 
@@ -272,6 +302,14 @@
   (Supabase, EU): error message, technical trace (stack trace), affected app area, platform, app version and –
   if signed in – your user ID. Financial data is not part of the report. Purpose: finding and fixing crashes
   and bugs. Legal basis: Art. 6(1)(f) GDPR (legitimate interest in a stable app). Reports are deleted automatically after 90 days, and immediately when you delete your account.
+</p>
+<p>
+  <strong>Crash reports via Sentry (only with your consent):</strong> If you turn on "Send crash reports" under
+  Settings → Security, error and crash reports go to Sentry (Functional Software, Inc., USA; stored in the EU region,
+  Frankfurt) instead of our database. They contain the error message, stack trace, device model, Android and app
+  version and a random installation ID – no user ID, no IP address, no financial data, no screen content. Legal basis:
+  your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG), which you can withdraw at any time with the same switch.
+  Access from the USA is covered by Standard Contractual Clauses. Sentry deletes the reports after 30 days.
 </p>
 
 <h2>8. Feedback</h2>
