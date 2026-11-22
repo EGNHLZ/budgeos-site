@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Der PKCE-Code steht in der Adresse → nie als Referrer an Dritte weitergeben. -->
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="noindex" />
+  <title>BudgeOS — E-Mail bestätigt</title>
+  <!--
+    Supabase-E-Mail-Redirect-Ziel (Registrierung, Passwort, E-Mail ändern). Supabase hat die
+    Adresse beim Klick schon bestätigt und leitet mit ?code=… (PKCE) bzw. #error_code=… hierher.
+    Am Handy (Android) geht es per Deep-Link weiter in die App (budgeos://auth-callback),
+    am PC erklärt die Seite, dass alles erledigt ist – statt einer leeren schwarzen Seite.
+    Der Code nützt nur dem Gerät mit dem passenden code_verifier (PKCE) und wird nie geloggt.
+    → Deploy in das Site-Repo (egnhlz.github.io/budgeos-site/auth-confirmed.html, daneben
+    auth-logo.png) und die URL in Supabase → Auth → URL Configuration → Redirect URLs eintragen.
+    Statisch, kein Tracking, keine Secrets.
+  -->
+  <style>
+    :root { color-scheme: light dark }
+    body { margin: 0; min-height: 100dvh; display: grid; place-items: center;
+      font-family: Onest, 'Onest Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: #f0f5fd; color: #10182b; padding: 24px; box-sizing: border-box } /* Aurora hell „Porzellan" */
+    .wrap { width: 100%; max-width: 380px; text-align: center }
+    .logo { display: block; width: 72px; height: 72px; margin: 0 auto 8px }
+    .brand { font-size: 18px; font-weight: 700; letter-spacing: -0.2px; margin: 0 0 20px }
+    .card { background: #fff; border: 1px solid #d6dbe5; border-radius: 28px; padding: 32px 24px;
+      box-shadow: 0 18px 40px -26px rgba(30,45,90,.42) }
+    h1 { font-size: 22px; line-height: 1.3; margin: 0 0 8px }
+    p.msg { color: #495366; font-size: 15px; line-height: 1.6; margin: 0 }
+    a.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+      margin-top: 24px; padding: 0 28px; border-radius: 999px; color: #fff; text-decoration: none;
+      font-weight: 600; font-size: 15px;
+      background: #1364ce; background-image: linear-gradient(145deg, #1364ce, #3144ae) } /* --brand-gradient-strong */
+    a.btn:focus-visible { outline: 2px solid #1c55b2; outline-offset: 3px }
+    a.btn[hidden] { display: none }
+    .foot { color: #60697b; font-size: 12px; margin: 20px 0 0 }
+    /* Folgt dem Geräte-/System-Theme (die Seite kennt das App-Theme nicht). */
+    @media (prefers-color-scheme: dark) {
+      body { background: #070c18; color: #f2f5fb } /* Aurora Nachtblau */
+      .card { background: #131929; border-color: #2b3342; box-shadow: none }
+      p.msg { color: #bbc4d8 }
+      a.btn { background: #3072df; background-image: linear-gradient(145deg, #3072df, #3d4bc6) }
+      a.btn:focus-visible { outline-color: #96c0fe }
+      .foot { color: #9ba5b8 }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <img class="logo" src="auth-logo.png" width="72" height="72" alt="" />
+    <p class="brand">BudgeOS</p>
+    <div class="card" role="status" aria-live="polite">
+      <h1 id="title">E-Mail bestätigt</h1>
+      <p class="msg" id="msg">Einen Moment …</p>
+      <a id="open" class="btn" href="#" hidden>BudgeOS öffnen</a>
+    </div>
+    <p class="foot" id="foot">Du kannst dieses Fenster danach schließen.</p>
+  </main>
+  <script>
+    /**
+     * Reine Entscheidung (testbar, src/lib/authConfirmedPage.test.ts): was zeigen, wohin springen.
+     * search/hash = location.search/.hash, ua = navigator.userAgent.
+     */
+    function authConfirmedPlan(search, hash, ua) {
+      var q = new URLSearchParams(search || '');
+      var h = new URLSearchParams((hash || '').replace(/^#/, ''));
+      var flow = q.get('flow');
+      if (flow !== 'recovery' && flow !== 'email_change') flow = 'signup';
+      var code = q.get('code') || '';
+      var errCode = q.get('error_code') || h.get('error_code') || q.get('error') || h.get('error') || '';
+      // Sichere E-Mail-Änderung: erste Bestätigung → Supabase meldet per „message", dass die
+      // andere Adresse noch fehlt (Text selbst wird nie angezeigt, nur erkannt).
+      var pending = !errCode && !code && !!(q.get('message') || h.get('message'));
+      // Tokens im Fragment (alter Implicit-Flow) → bestätigt, aber NIE weitergeben.
+      var legacy = h.has('access_token') || h.has('refresh_token');
+      var android = /Android/i.test(ua || '');
+      var state = errCode ? 'error' : pending ? 'pending' : (code || legacy) ? 'ok' : 'none';
+      var deep = '';
+      if (android && (code || errCode)) {
+        var p = new URLSearchParams();
+        if (code) p.set('code', code);
+        if (errCode) p.set('error_code', errCode);
+        // intent:// öffnet die App auch aus In-App-Browsern (Gmail, Outlook); ohne App → Play Store.
+        deep = 'intent://auth-callback?' + p.toString() + '#Intent;scheme=budgeos;package=com.budgeos.app;end';
+      }
+      return { state: state, flow: flow, android: android, deep: deep, auto: !!deep && state === 'ok' };
+    }
+
+    (function () {
+      if (typeof document === 'undefined' || (typeof window !== 'undefined' && window.__AUTH_TEST__)) return;
+      var plan = authConfirmedPlan(location.search, location.hash, navigator.userAgent);
+      // Code/Fehler sofort aus Adresse und Verlauf entfernen (kein Teilen/Lesezeichen mit Code).
+      try { history.replaceState(null, '', location.pathname + '?flow=' + plan.flow); } catch (e) { /* egal */ }
+
+      var de = /^de\b/i.test(navigator.language || 'de');
+      document.documentElement.lang = de ? 'de' : 'en';
+      var T = de ? {
+        ok: {
+          signup: ['E-Mail bestätigt', 'Dein BudgeOS-Konto ist aktiv. Öffne die App auf deinem Handy und melde dich mit deiner E-Mail und deinem Passwort an.'],
+          email_change: ['Neue E-Mail bestätigt', 'Deine neue Adresse ist aktiv. In der App meldest du dich ab jetzt damit an.'],
+          recovery: ['Bitte am Handy öffnen', 'Ein neues Passwort setzt du in der BudgeOS-App. Fordere dort einen neuen Link an und öffne die E-Mail auf dem Handy.']
+        },
+        okAndroid: { signup: 'E-Mail bestätigt', email_change: 'Neue E-Mail bestätigt', recovery: 'Weiter in der App', msg: 'BudgeOS öffnet sich gleich. Falls nicht, tippe auf den Knopf.' },
+        pending: ['Fast geschafft', 'Bestätige jetzt noch den Link in der E-Mail an deine andere Adresse.'],
+        error: ['Link abgelaufen', 'Dieser Link ist abgelaufen oder wurde schon benutzt. Hast du schon bestätigt, melde dich einfach in der App an – sonst fordere dort eine neue E-Mail an.'],
+        none: ['Nichts zu bestätigen', 'Öffne den Link aus deiner BudgeOS-E-Mail, um fortzufahren.'],
+        open: 'BudgeOS öffnen', foot: 'Du kannst dieses Fenster danach schließen.'
+      } : {
+        ok: {
+          signup: ['Email confirmed', 'Your BudgeOS account is active. Open the app on your phone and sign in with your email and password.'],
+          email_change: ['New email confirmed', 'Your new address is active. Use it to sign in to the app from now on.'],
+          recovery: ['Please open on your phone', 'You set a new password in the BudgeOS app. Request a new link there and open the email on your phone.']
+        },
+        okAndroid: { signup: 'Email confirmed', email_change: 'New email confirmed', recovery: 'Continue in the app', msg: 'BudgeOS opens in a moment. If not, tap the button.' },
+        pending: ['Almost done', 'Now confirm the link in the email sent to your other address.'],
+        error: ['Link expired', 'This link has expired or was already used. If you already confirmed, just sign in in the app – otherwise request a new email there.'],
+        none: ['Nothing to confirm', 'Open the link from your BudgeOS email to continue.'],
+        open: 'Open BudgeOS', foot: 'You can close this window afterwards.'
+      };
+      var text = plan.state !== 'ok' ? T[plan.state]
+        : plan.deep ? [T.okAndroid[plan.flow], T.okAndroid.msg] : T.ok[plan.flow];
+      document.getElementById('title').textContent = text[0];
+      document.getElementById('msg').textContent = text[1];
+      document.getElementById('foot').textContent = T.foot;
+      document.title = 'BudgeOS — ' + text[0];
+      var btn = document.getElementById('open');
+      btn.textContent = T.open;
+      if (plan.deep) {
+        btn.setAttribute('href', plan.deep);
+        btn.hidden = false;
+      }
+      // Automatischer Sprung in die App (Chrome kann ihn ohne Tippen blocken → Knopf bleibt).
+      if (plan.auto) location.href = plan.deep;
+    })();
+  </script>
+</body>
+</html>
