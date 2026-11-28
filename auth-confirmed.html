@@ -88,15 +88,22 @@
       return { state: state, flow: flow, android: android, deep: deep, auto: !!deep && state === 'ok' };
     }
 
-    (function () {
-      if (typeof document === 'undefined' || (typeof window !== 'undefined' && window.__AUTH_TEST__)) return;
-      var plan = authConfirmedPlan(location.search, location.hash, navigator.userAgent);
-      // Code/Fehler sofort aus Adresse und Verlauf entfernen (kein Teilen/Lesezeichen mit Code).
-      try { history.replaceState(null, '', location.pathname + '?flow=' + plan.flow); } catch (e) { /* egal */ }
+    /**
+     * Sprache (testbar): ?lang= aus dem Link zuerst, dann die Browser-Sprachen in Reihenfolge.
+     * Nur die App-Sprachen DE/EN/FR/IT; nichts Passendes → Englisch, gar keine Angabe → Deutsch.
+     */
+    function authLang(param, langs) {
+      var list = [param].concat(langs || []);
+      for (var i = 0; i < list.length; i++) {
+        var l = String(list[i] || '').slice(0, 2).toLowerCase();
+        if (AUTH_TEXTS.hasOwnProperty(l)) return l;
+      }
+      return (langs || []).filter(Boolean).length ? 'en' : 'de';
+    }
 
-      var de = /^de\b/i.test(navigator.language || 'de');
-      document.documentElement.lang = de ? 'de' : 'en';
-      var T = de ? {
+    /* Texte je Sprache: gleiche Schlüssel wie DE. FR in tu-Form, geschütztes Leerzeichen vor ? ! : ; */
+    var AUTH_TEXTS = {
+      de: {
         ok: {
           signup: ['E-Mail bestätigt', 'Dein BudgeOS-Konto ist aktiv. Öffne die App auf deinem Handy und melde dich mit deiner E-Mail und deinem Passwort an.'],
           email_change: ['Neue E-Mail bestätigt', 'Deine neue Adresse ist aktiv. In der App meldest du dich ab jetzt damit an.'],
@@ -107,7 +114,8 @@
         error: ['Link abgelaufen', 'Dieser Link ist abgelaufen oder wurde schon benutzt. Hast du schon bestätigt, melde dich einfach in der App an – sonst fordere dort eine neue E-Mail an.'],
         none: ['Nichts zu bestätigen', 'Öffne den Link aus deiner BudgeOS-E-Mail, um fortzufahren.'],
         open: 'BudgeOS öffnen', foot: 'Du kannst dieses Fenster danach schließen.'
-      } : {
+      },
+      en: {
         ok: {
           signup: ['Email confirmed', 'Your BudgeOS account is active. Open the app on your phone and sign in with your email and password.'],
           email_change: ['New email confirmed', 'Your new address is active. Use it to sign in to the app from now on.'],
@@ -118,7 +126,45 @@
         error: ['Link expired', 'This link has expired or was already used. If you already confirmed, just sign in in the app – otherwise request a new email there.'],
         none: ['Nothing to confirm', 'Open the link from your BudgeOS email to continue.'],
         open: 'Open BudgeOS', foot: 'You can close this window afterwards.'
-      };
+      },
+      fr: {
+        ok: {
+          signup: ['E-mail confirmé', 'Ton compte BudgeOS est actif. Ouvre l’app sur ton téléphone et connecte-toi avec ton e-mail et ton mot de passe.'],
+          email_change: ['Nouvel e-mail confirmé', 'Ta nouvelle adresse est active. Utilise-la désormais pour te connecter à l’app.'],
+          recovery: ['À ouvrir sur ton téléphone', 'Tu choisis ton nouveau mot de passe dans l’app BudgeOS. Demande là-bas un nouveau lien et ouvre l’e-mail sur ton téléphone.']
+        },
+        okAndroid: { signup: 'E-mail confirmé', email_change: 'Nouvel e-mail confirmé', recovery: 'Continuer dans l’app', msg: 'BudgeOS s’ouvre dans un instant. Sinon, touche le bouton.' },
+        pending: ['Presque fini', 'Confirme maintenant le lien dans l’e-mail envoyé à ton autre adresse.'],
+        error: ['Lien expiré', 'Ce lien a expiré ou a déjà été utilisé. Si tu as déjà confirmé, connecte-toi simplement dans l’app – sinon, demande un nouvel e-mail depuis l’app.'],
+        none: ['Rien à confirmer', 'Ouvre le lien de ton e-mail BudgeOS pour continuer.'],
+        open: 'Ouvrir BudgeOS', foot: 'Tu peux ensuite fermer cette fenêtre.'
+      },
+      it: {
+        ok: {
+          signup: ['Email confermata', 'Il tuo account BudgeOS è attivo. Apri l’app sul telefono e accedi con la tua email e la tua password.'],
+          email_change: ['Nuova email confermata', 'Il tuo nuovo indirizzo è attivo. D’ora in poi usalo per accedere all’app.'],
+          recovery: ['Apri sul telefono', 'La nuova password si imposta nell’app BudgeOS. Richiedi lì un nuovo link e apri l’email sul telefono.']
+        },
+        okAndroid: { signup: 'Email confermata', email_change: 'Nuova email confermata', recovery: 'Continua nell’app', msg: 'BudgeOS si apre tra un attimo. Se non succede, tocca il pulsante.' },
+        pending: ['Quasi fatto', 'Ora conferma anche il link nell’email inviata al tuo altro indirizzo.'],
+        error: ['Link scaduto', 'Questo link è scaduto o è già stato usato. Se hai già confermato, accedi semplicemente nell’app – altrimenti richiedi lì una nuova email.'],
+        none: ['Niente da confermare', 'Apri il link della tua email BudgeOS per continuare.'],
+        open: 'Apri BudgeOS', foot: 'Poi puoi chiudere questa finestra.'
+      }
+    };
+
+    (function () {
+      if (typeof document === 'undefined' || (typeof window !== 'undefined' && window.__AUTH_TEST__)) return;
+      var plan = authConfirmedPlan(location.search, location.hash, navigator.userAgent);
+      var qLang = new URLSearchParams(location.search).get('lang');
+      var lang = authLang(qLang, navigator.languages || [navigator.language]);
+      // Code/Fehler sofort aus Adresse und Verlauf entfernen (kein Teilen/Lesezeichen mit Code).
+      try {
+        history.replaceState(null, '', location.pathname + '?flow=' + plan.flow + (qLang ? '&lang=' + lang : ''));
+      } catch (e) { /* egal */ }
+
+      document.documentElement.lang = lang;
+      var T = AUTH_TEXTS[lang];
       var text = plan.state !== 'ok' ? T[plan.state]
         : plan.deep ? [T.okAndroid[plan.flow], T.okAndroid.msg] : T.ok[plan.flow];
       document.getElementById('title').textContent = text[0];
